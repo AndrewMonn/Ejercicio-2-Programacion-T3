@@ -1,0 +1,160 @@
+.crypto-card {
+  background: #2B3139;
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  &.alert-triggered {
+    border-color: #FCD535;
+    box-shadow: 0 0 20px rgba(252, 213, 53, 0.3);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.symbol {
+  font-size: 18px;
+  font-weight: 600;
+  color: #EAECEF;
+  margin: 0;
+}
+
+.crypto-name {
+  font-size: 12px;
+  color: #9AA1AA;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.change {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+
+  &.positive {
+    color: #0ECB81;
+    background: rgba(14, 203, 129, 0.1);
+  }
+
+  &.negative {
+    color: #F6465D;
+    background: rgba(246, 70, 93, 0.1);
+  }
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.price-section {
+  .price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #FCD535;
+    transition: all 0.3s ease;
+
+    &.flash-green {
+      color: #0ECB81;
+      animation: flash 0.6s ease;
+    }
+
+    &.flash-red {
+      color: #F6465D;
+      animation: flash 0.6s ease;
+    }
+  }
+}
+
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+
+  .stat-label {
+    color: #848E9C;
+  }
+
+  .stat-value {
+    color: #EAECEF;
+    font-weight: 500;
+  }
+}
+
+.alert-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alert-label {
+  font-size: 12px;
+  color: #848E9C;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.alert-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #474D57;
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: #EAECEF;
+  font-size: 14px;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #FCD535;
+    background: rgba(252, 213, 53, 0.05);
+  }
+
+  &::placeholder {
+    color: #5E6673;
+  }
+}
+
+@keyframes flash {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .crypto-card {
+    padding: 16px;
+  }
+
+  .price-section .price {
+    font-size: 28px;
+  }
+
+  .symbol {
+    font-size: 16px;
+  }
+}

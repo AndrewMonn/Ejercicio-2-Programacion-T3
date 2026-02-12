@@ -1,0 +1,17 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1 class="title">Crypto Monitor</h1>
+    <p class="subtitle">Seguimiento en tiempo real de criptomonedas mediante Binance</p>
+  </header>
+
+  <div class="crypto-grid">
+    @for (crypto of prices(); track trackByCrypto($index, crypto)) {
+    <app-crypto-card [crypto]="crypto" [stats]="getStats(crypto.symbol)" />
+    }
+  </div>
+
+  <footer class="dashboard-footer">
+    <p>Conexión WebSocket a Binance • Actualización automática cada segundo</p>
+    <p class="authors">Autores: Andres L. - Franklin H. - Kilmer H. - Mariam O.</p>
+  </footer>
+</div>

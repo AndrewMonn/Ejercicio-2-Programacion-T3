@@ -1,0 +1,43 @@
+<div class="crypto-card" [class.alert-triggered]="isAlertTriggered()">
+  <div class="card-header">
+    <h3 class="symbol">{{ crypto.symbol }}</h3>
+    <div class="crypto-name">{{ getName(crypto.symbol) }}</div>
+    <span class="change" [ngClass]="getChangeClass(crypto.change24h)">
+      {{ formatChange(crypto.change24h) }}
+    </span>
+  </div>
+
+  <div class="card-body">
+    <div class="price-section">
+      <div class="price" [appHighlightChange]="crypto.price">
+        ${{ formatPrice(crypto.price) }}
+      </div>
+    </div>
+
+    @if (stats) {
+      <div class="stats-section">
+        <div class="stat-item">
+          <span class="stat-label">Media Móvil (20):</span>
+          <span class="stat-value">${{ formatPrice(stats.sma) }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Volatilidad:</span>
+          <span class="stat-value">{{ stats.volatility.toFixed(2) }}%</span>
+        </div>
+      </div>
+    }
+
+    <div class="alert-section">
+      <label class="alert-label">Umbral de alerta:</label>
+      <input
+        type="number"
+        class="alert-input"
+        [value]="alertThreshold()"
+        (input)="onAlertChange($any($event.target).value)"
+        placeholder="Establecer alerta de precio"
+        step="0.01"
+        min="0"
+      />
+    </div>
+  </div>
+</div>
